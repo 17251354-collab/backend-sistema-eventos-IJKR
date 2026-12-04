@@ -72,7 +72,7 @@ backend-sistema-eventos-IJKR/
 1. Clone o repositório e acesse a pasta do projeto:
 
 ```bash
-git clone [https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git](https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git)
+git clone https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git
 cd backend-sistema-eventos-IJKR
 ```
 
