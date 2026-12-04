@@ -21,7 +21,7 @@ def test_perfil_senha_favoritos():
     # Categoria e Evento
     cat = client.post("/api/v1/categorias", json={"nome":"Cat Fav","descricao":"x"})
     cat_id = cat.json()["id"]
-    ev = client.post("/api/v1/eventos", json={"nome":"Evento Fav","descricao":"x","data_evento":"2026-12-01","horario":"14:00","local":"Lab","capacidade":10,"categoria_id":cat_id}, headers=h_org)
+    ev = client.post("/api/v1/eventos", json={"nome":"Evento Fav","descricao":"x","data_evento":"2027-06-01","horario":"14:00","local":"Lab","capacidade":10,"categoria_id":cat_id}, headers=h_org)
     ev_id = ev.json()["id"]
 
     # RF22 - Atualizar Perfil

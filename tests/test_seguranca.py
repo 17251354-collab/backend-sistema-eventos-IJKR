@@ -30,7 +30,13 @@ def test_participante_tenta_criar_evento_403(test_client):
     token = login.json()["access_token"]
     
     response = test_client.post("/api/v1/eventos", json={
-        "nome": "Evento P", "data_evento": "2026-12-01", "capacidade": 10, "categoria_id": 1
+        "nome": "Evento P",
+        "descricao": "Teste",
+        "data_evento": "2027-06-01",
+        "horario": "14:00",
+        "local": "Lab",
+        "capacidade": 10,
+        "categoria_id": 1,
     }, headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 403 # Bloqueado!
 
@@ -40,10 +46,16 @@ def test_organizador_pode_criar_evento_201(test_client):
     token = login.json()["access_token"]
     
     # Cria uma categoria primeiro para não dar erro de chave estrangeira
-    test_client.post("/api/v1/categorias", json={"nome": "Cat Teste"})
+    test_client.post("/api/v1/categorias", json={"nome": "Cat Teste", "descricao": "Teste"})
     
     response = test_client.post("/api/v1/eventos", json={
-        "nome": "Evento O", "data_evento": "2026-12-01", "capacidade": 10, "categoria_id": 1
+        "nome": "Evento O",
+        "descricao": "Teste",
+        "data_evento": "2027-06-01",
+        "horario": "14:00",
+        "local": "Lab",
+        "capacidade": 10,
+        "categoria_id": 1,
     }, headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 201 # Autorizado!
 
