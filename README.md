@@ -43,6 +43,7 @@ backend-sistema-eventos-IJKR/
 ├── services/        # Regras de negócio, validações e serviços da aplicação
 └── tests/           # Suíte de 20 testes automatizados (Pytest)
 ```
+
 ## 7. Principais Entidades e Relacionamentos
 
 O sistema é estruturado em **6 entidades**:
@@ -57,6 +58,7 @@ O sistema é estruturado em **6 entidades**:
 ## 8. Instalação, Variáveis de Ambiente e Execução
 
 ### 8.1 Instalação das dependências
+
 ```bash
 git clone [https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git](https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git)
 cd backend-sistema-eventos-IJKR
@@ -64,6 +66,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
 ### 8.2 Configuração das variáveis de ambiente
 
 Crie um arquivo `.env` na raiz do projeto com base no `.env.example` (nunca versione o `.env` real no GitHub):
@@ -75,6 +78,13 @@ JWT_SECRET_KEY=sua_chave_secreta_aqui
 JWT_ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 ```
+
+Em produção (Turso/libSQL), `DATABASE_URL` deve apontar para a URL `libsql://...` do banco e `TURSO_AUTH_TOKEN` deve conter o token de acesso do Turso.
+
+### 8.3 Inicialização do banco de dados
+
+Com o ambiente virtual ativo e as variáveis de ambiente configuradas, aplique as migrações/estrutura do banco com **Alembic** (`alembic upgrade head`) ou conforme a inicialização configurada no projeto.
+
 ### 8.4 Execução local da aplicação
 
 ```bash
@@ -89,6 +99,7 @@ uvicorn main:app --reload
 ```bash
 pytest -v
 ```
+
 ## 9. Endpoints Principais (`/api/v1`)
 
 - **Autenticação:** `POST /api/v1/auth/login` (autentica e retorna `access_token` JWT).
