@@ -64,5 +64,14 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
+### 8.2 Configuração das variáveis de ambiente
 
+Crie um arquivo `.env` na raiz do projeto com base no `.env.example` (nunca versione o `.env` real no GitHub):
+
+```env
+DATABASE_URL=sqlite:///./eventos.db
+TURSO_AUTH_TOKEN=
+JWT_SECRET_KEY=sua_chave_secreta_aqui
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
 
