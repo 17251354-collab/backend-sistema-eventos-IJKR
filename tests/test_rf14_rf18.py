@@ -8,11 +8,15 @@ client = TestClient(app)
 
 def test_fluxo_inscricoes():
     # Criação dos usuários
+    client.post("/api/v1/usuarios", json={"nome":"Adm Inc","email":"adm.inc@email.com","senha":"123456","perfil":"admin"})
     client.post("/api/v1/usuarios", json={"nome":"Org Inc","email":"org.inc@email.com","senha":"123456","perfil":"organizador"})
     client.post("/api/v1/usuarios", json={"nome":"P1 Inc","email":"p1.inc@email.com","senha":"123456","perfil":"participante"})
     client.post("/api/v1/usuarios", json={"nome":"P2 Inc","email":"p2.inc@email.com","senha":"123456","perfil":"participante"})
 
     # Login atualizado para data= (Form-Data)
+    r_adm = client.post("/api/v1/auth/login", data={"username":"adm.inc@email.com","password":"123456"})
+    h_adm = {"Authorization": f"Bearer {r_adm.json()['access_token']}"}
+
     r_org = client.post("/api/v1/auth/login", data={"username":"org.inc@email.com","password":"123456"})
     h_org = {"Authorization": f"Bearer {r_org.json()['access_token']}"}
     
@@ -21,7 +25,7 @@ def test_fluxo_inscricoes():
     p1_id = r_p1.json()["user"]["id"]
 
     # Categoria e Evento com capacidade 1 (para testar limite)
-    cat = client.post("/api/v1/categorias", json={"nome":"Cat Inc","descricao":"x"})
+    cat = client.post("/api/v1/categorias", json={"nome":"Cat Inc","descricao":"x"}, headers=h_adm)
     cat_id = cat.json()["id"]
     ev = client.post("/api/v1/eventos", json={"nome":"Evento Inc","descricao":"x","data_evento":"2026-12-10","horario":"14:00","local":"Lab","capacidade":1,"categoria_id":cat_id}, headers=h_org)
     ev_id = ev.json()["id"]

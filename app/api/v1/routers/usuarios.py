@@ -2,7 +2,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.core.deps import get_current_active_user
+from app.core.deps import get_current_active_user, require_roles
 from app.core.security import hash_password, verify_password
 from app.database.connection import get_db
 from app.models.usuario import Usuario
@@ -30,7 +30,10 @@ def criar_usuario(payload: UsuarioCreate, db: Session = Depends(get_db)):
     return user
 
 @router.get("", response_model=list[UsuarioOut])
-def listar_usuarios(db: Session = Depends(get_db)):
+def listar_usuarios(
+    db: Session = Depends(get_db),
+    current_user: Usuario = Depends(require_roles("admin")),
+):
     return db.query(Usuario).all()
 
 # --- ROTAS DO USUÁRIO LOGADO (PRECISAM VIR ANTES DO /{id}) ---

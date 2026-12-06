@@ -8,10 +8,14 @@ client = TestClient(app)
 
 def test_perfil_senha_favoritos():
     # Criação dos usuários
+    client.post("/api/v1/usuarios", json={"nome":"Adm Fav","email":"adm.fav@email.com","senha":"123456","perfil":"admin"})
     client.post("/api/v1/usuarios", json={"nome":"Org Fav","email":"org.fav@email.com","senha":"123456","perfil":"organizador"})
     client.post("/api/v1/usuarios", json={"nome":"P1 Fav","email":"p1.fav@email.com","senha":"123456","perfil":"participante"})
     
     # Login atualizado
+    r_adm = client.post("/api/v1/auth/login", data={"username":"adm.fav@email.com","password":"123456"})
+    h_adm = {"Authorization": f"Bearer {r_adm.json()['access_token']}"}
+
     r_org = client.post("/api/v1/auth/login", data={"username":"org.fav@email.com","password":"123456"})
     h_org = {"Authorization": f"Bearer {r_org.json()['access_token']}"}
     
@@ -19,7 +23,7 @@ def test_perfil_senha_favoritos():
     h_p1 = {"Authorization": f"Bearer {r_p1.json()['access_token']}"}
 
     # Categoria e Evento
-    cat = client.post("/api/v1/categorias", json={"nome":"Cat Fav","descricao":"x"})
+    cat = client.post("/api/v1/categorias", json={"nome":"Cat Fav","descricao":"x"}, headers=h_adm)
     cat_id = cat.json()["id"]
     ev = client.post("/api/v1/eventos", json={"nome":"Evento Fav","descricao":"x","data_evento":"2027-06-01","horario":"14:00","local":"Lab","capacidade":10,"categoria_id":cat_id}, headers=h_org)
     ev_id = ev.json()["id"]

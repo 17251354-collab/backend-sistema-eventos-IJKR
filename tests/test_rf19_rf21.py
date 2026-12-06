@@ -7,8 +7,12 @@ from app.database.connection import Base, engine
 client = TestClient(app)
 
 def test_fluxo_certificados():
+    client.post("/api/v1/usuarios", json={"nome":"Adm Cert","email":"adm.cert@email.com","senha":"123456","perfil":"admin"})
     client.post("/api/v1/usuarios", json={"nome":"Org Cert","email":"org.cert@email.com","senha":"123456","perfil":"organizador"})
     client.post("/api/v1/usuarios", json={"nome":"P1 Cert","email":"p1.cert@email.com","senha":"123456","perfil":"participante"})
+
+    r_adm = client.post("/api/v1/auth/login", data={"username":"adm.cert@email.com","password":"123456"})
+    h_adm = {"Authorization": f"Bearer {r_adm.json()['access_token']}"}
     
     r_org = client.post("/api/v1/auth/login", data={"username":"org.cert@email.com","password":"123456"})
     h_org = {"Authorization": f"Bearer {r_org.json()['access_token']}"}
@@ -17,7 +21,7 @@ def test_fluxo_certificados():
     h_p1 = {"Authorization": f"Bearer {r_p1.json()['access_token']}"}
     p1_id = r_p1.json()["user"]["id"]
 
-    cat = client.post("/api/v1/categorias", json={"nome":"Cat Cert","descricao":"x"})
+    cat = client.post("/api/v1/categorias", json={"nome":"Cat Cert","descricao":"x"}, headers=h_adm)
     cat_id = cat.json()["id"]
     
     # 1. Cria o evento com data no FUTURO (para passar na validação RN04)

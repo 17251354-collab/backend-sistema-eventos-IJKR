@@ -11,6 +11,12 @@ def setup_module():
     Base.metadata.create_all(bind=engine)
 
 def test_fluxo_rf01_rf10():
+    # Cria usuário admin para rotas restritas a admin
+    client.post("/api/v1/usuarios", json={"nome":"Adm","email":"adm@email.com","senha":"123456","perfil":"admin"})
+    admin_login = client.post("/api/v1/auth/login", data={"username":"adm@email.com","password":"123456"})
+    admin_token = admin_login.json()["access_token"]
+    h_admin = {"Authorization": f"Bearer {admin_token}"}
+
     r = client.post("/api/v1/usuarios", json={"nome":"Maria Silva","email":"maria@email.com","senha":"123456","perfil":"participante"})
     assert r.status_code == 201
     assert "senha" not in r.json()
@@ -18,7 +24,7 @@ def test_fluxo_rf01_rf10():
     r_dup = client.post("/api/v1/usuarios", json={"nome":"Maria","email":"maria@email.com","senha":"123456","perfil":"participante"})
     assert r_dup.status_code == 409
 
-    assert client.get("/api/v1/usuarios").status_code == 200
+    assert client.get("/api/v1/usuarios", headers=h_admin).status_code == 200
 
     login = client.post("/api/v1/auth/login", data={"username":"maria@email.com","password":"123456"})
     assert login.status_code == 200
@@ -27,7 +33,7 @@ def test_fluxo_rf01_rf10():
     login_err = client.post("/api/v1/auth/login", data={"username":"maria@email.com","password":"errada"})
     assert login_err.status_code == 401
 
-    cat = client.post("/api/v1/categorias", json={"nome":"Tecnologia","descricao":"Tech"})
+    cat = client.post("/api/v1/categorias", json={"nome":"Tecnologia","descricao":"Tech"}, headers=h_admin)
     assert cat.status_code == 201
     cat_id = cat.json()["id"]
 
@@ -75,10 +81,6 @@ def test_fluxo_rf01_rf10():
     assert client.put(f"/api/v1/eventos/{eid}", json={"nome":"Hack"}, headers={"Authorization": f"Bearer {org2_token}"}).status_code == 403
 
     assert client.delete(f"/api/v1/eventos/{eid}", headers={"Authorization": f"Bearer {token}"}).status_code == 403
-
-    admin = client.post("/api/v1/usuarios", json={"nome":"Adm","email":"adm@email.com","senha":"123456","perfil":"admin"})
-    admin_login = client.post("/api/v1/auth/login", data={"username":"adm@email.com","password":"123456"})
-    admin_token = admin_login.json()["access_token"]
 
     assert client.delete(f"/api/v1/eventos/{eid}", headers={"Authorization": f"Bearer {admin_token}"}).status_code == 204
     assert client.get(f"/api/v1/eventos/{eid}").status_code == 404
