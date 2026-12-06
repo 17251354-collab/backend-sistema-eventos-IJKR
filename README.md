@@ -61,7 +61,6 @@ O sistema é estruturado em **6 entidades**:
 
 ```bash
 git clone [https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git](https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git)
-cd backend-sistema-eventos-IJKR
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
