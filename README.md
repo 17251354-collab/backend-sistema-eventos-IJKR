@@ -1,97 +1,68 @@
-# Sistema de Gerenciamento de Eventos Acadêmicos
+# Sistema de Gerenciamento de Eventos Acadêmicos (v3.0.0)
 
-API REST completa para o gerenciamento de eventos acadêmicos, desenvolvida com FastAPI. O sistema implementa os 26 Requisitos Funcionais (RF01–RF26), 16 Regras de Negócio (RN01–RN16), autenticação segura via JWT, controle de acesso baseado em perfis (RBAC), persistência em nuvem e suíte de 15 testes automatizados.
+API REST desenvolvida em **FastAPI** para gerenciar eventos acadêmicos, categorias, inscrições, favoritos e emissão/validação de certificados. A versão **3.0.0** consolida os **26 Requisitos Funcionais (RF01–RF26)**, as regras de negócio do domínio, autenticação via **JWT**, controle de acesso baseado em perfis (**RBAC**), persistência em nuvem com **Turso/libSQL** e suíte de **20 testes automatizados** com **Pytest**.
 
-## Integrantes
+## 1. Problema de Negócio e Objetivo
+- **Problema de negócio:** Centralizar o cadastro e a divulgação de eventos acadêmicos, o controle de inscrições e limites de vagas, o gerenciamento de favoritos pelos participantes e a emissão/validação de certificados com segurança e rastreabilidade.
+- **Objetivo da aplicação:** Entregar uma API REST modular, documentada e confiável em produção, com regras de negócio aplicadas no back-end, proteção de rotas por autenticação e perfil, e persistência contínua em nuvem.
 
-- **Equipe:** Igor Philipo, João Vinicius, Kamylle da Silva, Roselí Maria
-- **Orientador:** Victor Henrique
-- **Local / Ano:** Recife - PE, 2026
+## 2. Evolução entre a 1.ª e a 2.ª Unidade
+- **1.ª Versão (MVP v2.0.0):** Concepção técnica e execução local (`http://127.0.0.1:8000`) com FastAPI, SQLAlchemy, Alembic, SQLite local (`eventos.db`), as 6 entidades do domínio e base inicial de rotas e JWT.
+- **Entrega Final (v3.0.0):** Publicação em produção no Render com **HTTPS**, migração da persistência em nuvem para **Turso/libSQL** (`eventos-db`), consolidação do **RBAC** e posse de recursos, refatoração modular, documentação interativa atualizada (`/docs` e `/redoc`) e suíte de **20 testes automatizados** com **Pytest**.
 
-## Links de Produção
-
+## 3. Links de Produção e Documentação
 - **Repositório GitHub (v3.0.0):** https://github.com/17251354-collab/backend-sistema-eventos-IJKR
-- **API Pública (HTTPS):** https://backend-sistema-eventos-ijkr.onrender.com
+- **API Publicada (HTTPS):** https://backend-sistema-eventos-ijkr.onrender.com
 - **Documentação Swagger:** https://backend-sistema-eventos-ijkr.onrender.com/docs
 
-## Evolução entre a Primeira e a Segunda Unidade
+## 4. Integrantes e Responsabilidades Técnicas
+- **Igor Philipo Silva:** Desenvolvimento da API, endpoints e regras de negócio.
+- **João Vinicius Ferreira:** Autenticação JWT, controle de acesso (RBAC), permissões e segurança.
+- **Kamylle da Silva Alves de Almeida:** Persistência de dados, integração com Turso/libSQL, configuração de ambiente e testes automatizados.
+- **Roselí Maria do Nascimento:** Modelagem de dados, documentação técnica e organização de evidências/validação.
+- **Orientador:** Victor Henrique
+- **Local / Ano:** Recife — PE, 2026
 
-Na Primeira Unidade (v1.0), foi estruturada a concepção técnica e o MVP local (`http://127.0.0.1:8000`) com FastAPI, SQLAlchemy, Alembic, SQLite (`eventos.db`), as 6 entidades do DER (`usuarios`, `categorias`, `eventos`, `inscricoes`, `certificados`, `favoritos`) e a base inicial de rotas e JWT.
+## 5. Tecnologias Utilizadas
+- **Python 3.12+ & FastAPI:** Desenvolvimento da API REST, validação com Pydantic e documentação OpenAPI/Swagger.
+- **SQLAlchemy & Alembic:** Mapeamento objeto-relacional (ORM) e controle de migrações/estrutura de tabelas.
+- **Turso (libSQL) & SQLite:** Banco relacional em nuvem na produção (`eventos-db`) e SQLite local (`eventos.db` / `test.db`) no desenvolvimento e testes.
+- **JWT & Bcrypt:** Autenticação com tokens bearer (`access_token` e `expires_in`) e hash seguro de senhas.
+- **Pytest:** Execução da suíte de 20 testes automatizados (`pytest -v`).
+- **Render:** Hospedagem da aplicação em produção com HTTPS.
 
-Na Segunda Unidade (v3.0.0), o projeto evoluiu nos seguintes pontos:
-
-- **Persistência em Nuvem (SQLite → Turso/libSQL):** Migração do arquivo local `eventos.db` para o banco relacional em nuvem Turso (libSQL), garantindo persistência real dos registros em ambiente publicado sem expor credenciais no repositório.
-- **Deploy em Produção com HTTPS:** Publicação contínua da API e do Swagger no Render (`https://backend-sistema-eventos-ijkr.onrender.com`).
-- **Suíte de Testes Automatizados (Pytest):** Evolução dos testes manuais no Swagger para 15 testes automatizados (`tests/`), validando segurança (401/403), regras de negócio (RN01–RN16) e fluxos funcionais (RF01–RF26).
-- **Consolidação do RBAC e Qualidade de Código:** Aplicação integral da matriz de permissões por perfil (Admin, Organizador, Participante), separação modular de responsabilidades (`api/v1`, `core`, `database`, `models`, `schemas`, `services`) e padronização das respostas HTTP e documentação OpenAPI.
-
-## Matriz de Permissões (RBAC)
-
-| Funcionalidade | Admin | Organizador | Participante |
-| :--- | :--- | :--- | :--- |
-| Cadastrar usuário (`POST /api/v1/usuarios`) | SIM | NÃO | SIM |
-| Consultar usuários (`GET /api/v1/usuarios`) | SIM | NÃO | NÃO |
-| Cadastrar categoria (`POST /api/v1/categorias`) | SIM | NÃO | NÃO |
-| Cadastrar evento (`POST /api/v1/eventos`) | SIM | SIM | NÃO |
-| Alterar evento (`PUT /api/v1/eventos/{id}`) | SIM | SIM | NÃO |
-| Excluir evento (`DELETE /api/v1/eventos/{id}`) | SIM | NÃO | NÃO |
-| Consultar / Buscar / Filtrar eventos | SIM | SIM | SIM |
-| Realizar e cancelar própria inscrição | NÃO | NÃO | SIM |
-| Ver participantes do evento | SIM | SIM | NÃO |
-| Emitir certificado | SIM | SIM | NÃO |
-| Consultar próprio certificado | NÃO | NÃO | SIM |
-| Validar certificado (`GET /certificados/validar/{codigo}`) | Público | Público | Público |
-| Editar próprio perfil e alterar senha | SIM | SIM | SIM |
-| Favoritar / Consultar / Remover favoritos | NÃO | NÃO | SIM |
-
-## Tecnologias Utilizadas
-
-- **Python 3.12+ / FastAPI:** Linguagem base e framework web assíncrono.
-- **SQLAlchemy / Alembic:** ORM, relacionamentos do DER e controle de migrations.
-- **Turso (libSQL) / SQLite:** Banco de dados em nuvem (produção) e local (desenvolvimento/testes).
-- **Passlib / Bcrypt / Python-Jose:** Hash seguro de senhas e tokens JWT com expiração.
-- **Pytest:** Execução da suíte de 15 testes automatizados.
-- **Render:** Hospedagem em produção com HTTPS.
-
-## Estrutura do Projeto
-
+## 6. Estrutura de Diretórios
 ```text
 backend-sistema-eventos-IJKR/
 ├── api/
-│   └── v1/          # Rotas e endpoints da API REST
-├── core/            # Configurações, segurança e autenticação JWT
+│   └── v1/          # Rotas e endpoints da API REST sob /api/v1
+├── core/            # Configurações, segurança, JWT e dependências (RBAC)
 ├── database/        # Conexão com SQLite (local/testes) e Turso/libSQL (produção)
 ├── models/          # Modelos ORM (SQLAlchemy) das 6 entidades
-├── schemas/         # Schemas de validação e serialização (Pydantic)
-├── services/        # Regras de negócio, RBAC e serviços da aplicação
-└── tests/           # Suíte de 15 testes automatizados (Pytest)
+├── schemas/         # Schemas de entrada e saída (Pydantic)
+├── services/        # Regras de negócio, validações e serviços da aplicação
+└── tests/           # Suíte de 20 testes automatizados (Pytest)
 ```
+## 7. Principais Entidades e Relacionamentos
 
-## Instalação e Execução Local
+O sistema é estruturado em **6 entidades**:
 
-1. Clone o repositório e acesse a pasta do projeto:
+- **Usuario:** Armazena dados do usuário, hash de senha, perfil (`admin`, `organizador`, `participante`) e status. Relaciona-se com eventos criados (como organizador), inscrições, certificados e favoritos.
+- **Categoria:** Classifica os eventos acadêmicos e se relaciona com `Evento`.
+- **Evento:** Representa o evento acadêmico (capacidade, datas, organizador, categoria) e se relaciona com `Inscricao` e `Favorito`.
+- **Inscricao:** Vincula `Usuario` e `Evento`, controlando o estado da inscrição (ex.: ativa ou cancelada) e podendo gerar `Certificado`.
+- **Certificado:** Vinculado à inscrição elegível, possui código único (`CERT-AAAA-NNNN`) e permite consulta e validação.
+- **Favorito:** Vincula `Usuario` e `Evento` favoritado sem duplicidade.
 
+## 8. Instalação, Variáveis de Ambiente e Execução
+
+### 8.1 Instalação das dependências
 ```bash
-git clone https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git
+git clone [https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git](https://github.com/17251354-collab/backend-sistema-eventos-IJKR.git)
 cd backend-sistema-eventos-IJKR
-```
-
-2. Crie e ative um ambiente virtual e instale as dependências:
-
-```bash
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-```
 
-3. Execute a aplicação localmente:
 
-```bash
-uvicorn main:app --reload
-```
 
-4. Execute os testes automatizados:
-
-```bash
-pytest
-```
