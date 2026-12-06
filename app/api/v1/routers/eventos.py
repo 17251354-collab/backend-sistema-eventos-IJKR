@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from datetime import date
+from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
-from typing import List
 
 from app.core.deps import require_roles
 from app.database.connection import get_db
@@ -28,8 +29,24 @@ def criar_evento(
     return novo_evento
 
 @router.get("", response_model=List[EventoOut])
-def listar_eventos(db: Session = Depends(get_db)):
-    return db.query(Evento).all()
+def listar_eventos(
+    nome: Optional[str] = Query(default=None, description="Busca parcial pelo nome/título do evento (RF-12)"),
+    categoria_id: Optional[int] = Query(default=None, description="Filtra por ID da categoria (RF-13)"),
+    data_evento: Optional[date] = Query(default=None, description="Filtra pela data do evento no formato YYYY-MM-DD (RF-13)"),
+    db: Session = Depends(get_db)
+):
+    query = db.query(Evento)
+
+    if nome and nome.strip():
+        query = query.filter(Evento.nome.ilike(f"%{nome.strip()}%"))
+
+    if categoria_id is not None:
+        query = query.filter(Evento.categoria_id == categoria_id)
+
+    if data_evento is not None:
+        query = query.filter(Evento.data_evento == data_evento)
+
+    return query.all()
 
 @router.get("/{evento_id}", response_model=EventoOut)
 def detalhar_evento(evento_id: int, db: Session = Depends(get_db)):
