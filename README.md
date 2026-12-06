@@ -16,10 +16,11 @@ API REST desenvolvida em **FastAPI** para gerenciar eventos acadêmicos, categor
 - **Documentação Swagger:** https://backend-sistema-eventos-ijkr.onrender.com/docs
 
 ## 4. Integrantes e Responsabilidades Técnicas
-- **Igor Philipo Silva:** Desenvolvimento da API, endpoints e regras de negócio.
-- **João Vinicius Ferreira:** Autenticação JWT, controle de acesso (RBAC), permissões e segurança.
-- **Kamylle da Silva Alves de Almeida:** Persistência de dados, integração com Turso/libSQL, configuração de ambiente e testes automatizados.
-- **Roselí Maria do Nascimento:** Modelagem de dados, documentação técnica e organização de evidências/validação.
+
+- **João Vinicius Ferreira:** Desenvolvimento da primeira parte da API.
+- **Roselí Maria do Nascimento:** Desenvolvimento da segunda parte da API, deploy da aplicação e do banco em nuvem.
+- **Kamylle da Silva Alves de Almeida:** Modelagem e criação dos modelos de banco de dados.
+- **Igor Philipo Silva:** Testes de todas as rotas da API.
 - **Orientador:** Victor Henrique
 - **Local / Ano:** Recife — PE, 2026
 
