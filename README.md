@@ -35,14 +35,20 @@ API REST desenvolvida em **FastAPI** para gerenciar eventos acadêmicos, categor
 ## 6. Estrutura de Diretórios
 ```text
 backend-sistema-eventos-IJKR/
-├── api/
-│   └── v1/          # Rotas e endpoints da API REST sob /api/v1
-├── core/            # Configurações, segurança, JWT e dependências (RBAC)
-├── database/        # Conexão com SQLite (local/testes) e Turso/libSQL (produção)
-├── models/          # Modelos ORM (SQLAlchemy) das 6 entidades
-├── schemas/         # Schemas de entrada e saída (Pydantic)
-├── services/        # Regras de negócio, validações e serviços da aplicação
-└── tests/           # Suíte de 20 testes automatizados (Pytest)
+├── alembic/
+├── app/
+│   ├── api/
+│   │   └── v1/      # Rotas e endpoints da API REST sob /api/v1
+│   ├── core/        # Configurações, segurança, JWT e dependências (RBAC)
+│   ├── database/    # Conexão com SQLite (local/testes) e Turso/libSQL (produção)
+│   ├── models/      # Modelos ORM (SQLAlchemy) das 6 entidades
+│   └── schemas/     # Schemas de entrada e saída (Pydantic)
+├── docs/
+├── tests/           # Suíte de 20 testes automatizados (Pytest)
+├── .env.example
+├── .gitignore
+├── README.md
+└── requirements.txt # Dependências do projeto
 ```
 
 ## 7. Principais Entidades e Relacionamentos
