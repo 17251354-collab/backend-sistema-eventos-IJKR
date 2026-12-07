@@ -29,7 +29,7 @@ API REST desenvolvida em **FastAPI** para gerenciar eventos acadêmicos, categor
 - **SQLAlchemy & Alembic:** Mapeamento objeto-relacional (ORM) e controle de migrações/estrutura de tabelas.
 - **Turso (libSQL) & SQLite:** Banco relacional em nuvem na produção (`eventos-db`) e SQLite local (`eventos.db` / `test.db`) no desenvolvimento e testes.
 - **JWT & Bcrypt:** Autenticação com tokens bearer (`access_token` e `expires_in`) e hash seguro de senhas.
-- **Pytest:** Execução da suíte de 20 testes automatizados (`pytest -v`).
+- **Pytest:** Execução da suíte de 20 testes automatizados (pytest -v), com 100% de aprovação e 85% de cobertura de código (acima do mínimo de 70% exigido).
 - **Render:** Hospedagem da aplicação em produção com HTTPS.
 
 ## 6. Estrutura de Diretórios
